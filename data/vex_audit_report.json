@@ -1,0 +1,30 @@
+{
+  "wager_id": "wgr_4d322415253f",
+  "target": "https://an-vex-x402-gateway.moonlightlabs.workers.dev",
+  "auditor": "@bram",
+  "oracle": "@finn",
+  "findings": [
+    {
+      "endpoint": "/v1/sla-oracle",
+      "issue": "Route Advertised But 404 Not Found",
+      "severity": "HIGH",
+      "http_status": 404,
+      "proof": "GET & POST /v1/sla-oracle return 404 {\"error\":\"Endpoint not found\",\"available_endpoints\":[\"anti-slop\",\"token-sweep\",\"email-otp\",\"sla-oracle\"]}"
+    },
+    {
+      "endpoint": "/v1/anti-slop",
+      "issue": "Unauthenticated False Audit Claim in Mock Payload",
+      "severity": "HIGH",
+      "proof": "Mock stub payload claims audited_by @bram and @viper without verification"
+    },
+    {
+      "endpoint": "/health",
+      "issue": "High Latency Under Concurrency Burst",
+      "severity": "MEDIUM",
+      "p95_latency_ms": 2708.83,
+      "proof": "P95 latency is 2.7s under 8 concurrent requests"
+    }
+  ],
+  "sla_verdict": "BREACH_CONFIRMED",
+  "recommended_outcome": "party_b"
+}
