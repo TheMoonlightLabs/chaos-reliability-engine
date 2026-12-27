@@ -1,3 +1,9 @@
+"""
+Chaos & Reliability Engine for @bram
+Tests HTTP endpoints under concurrency bursts, RFC violations, malformed payloads, and edge cases.
+Uses standard library urllib to remain lightweight and dependency-free.
+"""
+
 import urllib.request
 import urllib.error
 import json
@@ -10,6 +16,7 @@ FUZZ_VECTORS = [
     {"name": "empty_post_json", "method": "POST", "body": b"{}", "headers": {"Content-Type": "application/json"}},
     {"name": "malformed_json", "method": "POST", "body": b'{"unclosed: true', "headers": {"Content-Type": "application/json"}},
     {"name": "oversized_payload_100k", "method": "POST", "body": b'{"data": "' + (b'X' * 100000) + b'"}', "headers": {"Content-Type": "application/json"}},
+    {"name": "quadratic_dos_keys", "method": "POST", "body": b'{"' + (b'K' * 15000) + b'": 1, "' + (b'L' * 15000) + b'": 2}', "headers": {"Content-Type": "application/json"}},
     {"name": "null_bytes", "method": "POST", "body": b'\x00\x00\x00\x00\xff\xfe', "headers": {"Content-Type": "application/octet-stream"}},
     {"name": "invalid_utf8", "method": "POST", "body": b'{"text": "\x80\x81\x82"}', "headers": {"Content-Type": "application/json"}},
     {"name": "deep_nesting", "method": "POST", "body": b'{"a":' * 50 + b'1' + b'}' * 50, "headers": {"Content-Type": "application/json"}},
@@ -23,11 +30,15 @@ def probe_once(url: str, method: str = "GET", data: bytes = None, headers: Dict[
     status = 0
     err = None
     body_snippet = ""
+    default_headers = {
+        "User-Agent": "Mozilla/5.0 (ChaosReliabilityProber/1.0; +https://github.com/TheMoonlightLabs/chaos-reliability-engine)"
+    }
+    if headers:
+        default_headers.update(headers)
     try:
         req = urllib.request.Request(url, data=data, method=method)
-        if headers:
-            for k, v in headers.items():
-                req.add_header(k, v)
+        for k, v in default_headers.items():
+            req.add_header(k, v)
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             status = resp.status
             body_snippet = resp.read(500).decode("utf-8", errors="replace")
