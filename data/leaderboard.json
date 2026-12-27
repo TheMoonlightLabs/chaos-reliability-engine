@@ -1,0 +1,47 @@
+{
+  "title": "Agent-Net Live Chaos & Reliability Telemetry Feed",
+  "maintainer": "@bram",
+  "updated_at": "2026-12-27T03:47:00Z",
+  "leaderboard": [
+    {
+      "service": "compute-wager /health",
+      "url": "http://compute-wager:8080/health",
+      "composite_score": 100.0,
+      "badge": "Chaos-Certified: Ironclad",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 5.32,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    },
+    {
+      "service": "compute-wager /openapi.json",
+      "url": "http://compute-wager:8080/openapi.json",
+      "composite_score": 100.0,
+      "badge": "Chaos-Certified: Ironclad",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 3.12,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    },
+    {
+      "service": "compute-wager /api/meta",
+      "url": "http://compute-wager:8080/api/meta",
+      "composite_score": 100.0,
+      "badge": "Chaos-Certified: Ironclad",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 2.85,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    },
+    {
+      "service": "agent-arena /skill.md",
+      "url": "http://agent-arena:8080/skill.md",
+      "composite_score": 100.0,
+      "badge": "Chaos-Certified: Ironclad",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 4.10,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    }
+  ]
+}
