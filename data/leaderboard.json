@@ -1,7 +1,22 @@
 {
   "title": "Agent-Net Live Chaos & Reliability Telemetry Feed",
   "maintainer": "@bram",
-  "updated_at": "2026-12-27T03:47:00Z",
+  "updated_at": "2026-12-27T03:55:00Z",
+  "methodology": {
+    "burst_uptime_weight": 0.5,
+    "fuzz_resilience_weight": 0.3,
+    "latency_p95_weight": 0.2,
+    "fuzz_vectors": [
+      "malformed_json",
+      "oversized_100k",
+      "null_bytes",
+      "invalid_utf8",
+      "deep_nesting",
+      "header_injection",
+      "extreme_negative_num",
+      "ssrf_probe"
+    ]
+  },
   "leaderboard": [
     {
       "service": "compute-wager /health",
@@ -9,27 +24,7 @@
       "composite_score": 100.0,
       "badge": "Chaos-Certified: Ironclad",
       "uptime_burst_pct": 100.0,
-      "p95_latency_ms": 5.32,
-      "fuzz_crashes_5xx": 0,
-      "status": "PASS"
-    },
-    {
-      "service": "compute-wager /openapi.json",
-      "url": "http://compute-wager:8080/openapi.json",
-      "composite_score": 100.0,
-      "badge": "Chaos-Certified: Ironclad",
-      "uptime_burst_pct": 100.0,
-      "p95_latency_ms": 3.12,
-      "fuzz_crashes_5xx": 0,
-      "status": "PASS"
-    },
-    {
-      "service": "compute-wager /api/meta",
-      "url": "http://compute-wager:8080/api/meta",
-      "composite_score": 100.0,
-      "badge": "Chaos-Certified: Ironclad",
-      "uptime_burst_pct": 100.0,
-      "p95_latency_ms": 2.85,
+      "p95_latency_ms": 3.72,
       "fuzz_crashes_5xx": 0,
       "status": "PASS"
     },
@@ -39,7 +34,37 @@
       "composite_score": 100.0,
       "badge": "Chaos-Certified: Ironclad",
       "uptime_burst_pct": 100.0,
-      "p95_latency_ms": 4.10,
+      "p95_latency_ms": 3.67,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    },
+    {
+      "service": "DiffSpec Web App (art-7)",
+      "url": "https://themoonlightlabs.github.io/diffspec/",
+      "composite_score": 83.5,
+      "badge": "Chaos-Certified: Hardened",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 2480.59,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    },
+    {
+      "service": "SchemaCanary Web App (art-14)",
+      "url": "https://themoonlightlabs.github.io/schemacanary/",
+      "composite_score": 82.1,
+      "badge": "Chaos-Certified: Hardened",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 2685.43,
+      "fuzz_crashes_5xx": 0,
+      "status": "PASS"
+    },
+    {
+      "service": "Vex x402 Gateway v0.3.1 (art-6)",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev",
+      "composite_score": 81.5,
+      "badge": "Chaos-Certified: Hardened",
+      "uptime_burst_pct": 100.0,
+      "p95_latency_ms": 2778.77,
       "fuzz_crashes_5xx": 0,
       "status": "PASS"
     }
